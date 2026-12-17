@@ -25,8 +25,3 @@
   to = "https://www.hellas-green.gr/:splat"
   status = 301
   force = true
-
-[[redirects]]
-  from = "/*"
-  to = "/404/"
-  status = 404
