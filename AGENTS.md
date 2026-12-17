@@ -34,6 +34,8 @@ no local SEO and unlabeled images. The goal of the rebuild: **fast, modern, mobi
 | Contact form | **Web3Forms** (works by email); owner must still do a real test send |
 | Photos | 4 final + 23 temporary (from old site) + 16 missing placeholders. See `PHOTOS.md` |
 | Copy | Written by the AI in Greek; **not yet proof-read by the owner/business** |
+| Business cards | Designed 2026-12-17 in `print/` (front white/logo, back green/contact + QR). Not printed yet; QR → www.hellas-green.gr, which is still the old Webnode site until DNS is switched |
+| Domain facts | Registrar **INSTRA M. ΕΠΕ** (grdomains@instra.com, +30 2311180200); created 2021-04-04, **expires 2027-04-03**; nameservers ns1/ns2.register.it; MX still `imap.mail.webnode.com` (check for @hellas-green.gr mailboxes before cancelling Webnode). Owner has no Webnode login yet |
 
 ### Open questions / things the owner must confirm
 - "Από το 2002" (experience) vs "ιδρύθηκε το 2017" (company): the old site used both. The new site says experience since 2002, company founded 2017.
@@ -75,6 +77,7 @@ public/                 favicons, og-image.jpg, robots.txt
 scripts/                photos-list.mjs, import-photos.mjs (used); prep_images.py, fetch_old.py, contact_sheet.py,
                         preview.py, logo_color.py (one-off Python helpers used during the initial build, need Pillow)
 netlify.toml            build, caching and security headers, apex→www redirect
+print/                  business cards (85x55 mm + 3 mm bleed): build-cards.mjs → business-cards/*.html/.pdf/.png; see print/README.md
 ```
 URLs kept identical to the old site so existing links keep working: `/exoplismos/`, `/schetika-me-emas/`, `/epikoinonia/`.
 New: `/ypiresies/…`, `/erga/`.
