@@ -4,9 +4,10 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { getPhoto } from '../lib/photo';
+import { getPhoto, extraGalleryIds } from '../lib/photo';
 
 // Order = order on the page. Placeholder ids get a labelled box instead of a photo.
+// Any extra file named gallery-8.jpg, gallery-9.jpg … is appended automatically.
 const ids = [
   'svc-pruning-2',
   'ph-before-after-1',
@@ -26,6 +27,7 @@ const ids = [
   'gallery-7',
   'svc-earthworks',
   'gallery-5',
+  ...extraGalleryIds(),
 ];
 
 const items = await Promise.all(

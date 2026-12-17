@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "shotlist": "node scripts/shotlist.mjs"
+    "photos:list": "node scripts/photos-list.mjs",
+    "photos:import": "node scripts/import-photos.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.2.1",

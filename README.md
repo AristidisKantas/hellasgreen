@@ -1,33 +1,42 @@
 # Hellas Green – hellas-green.gr
 
-Static, fast site built with [Astro](https://astro.build). Greek, mobile-first, no CMS, no database.
+Στατικό, γρήγορο site σε [Astro](https://astro.build). Ελληνικό, mobile-first, χωρίς CMS και βάση δεδομένων.
 
-## Commands
-| Command | What it does |
+> **Για AI / νέο developer:** διαβάστε πρώτα το [`AGENTS.md`](AGENTS.md) – έχει όλο το context
+> (επιχείρηση, αποφάσεις, κατάσταση, ανοιχτά θέματα). Η λίστα φωτογραφιών είναι στο [`PHOTOS.md`](PHOTOS.md).
+
+## Εντολές
+| Εντολή | Τι κάνει |
 |---|---|
-| `npm install` | install dependencies |
-| `npm run dev` | local dev server on http://localhost:4321 |
-| `npm run build` | build to `dist/` (images are converted to WebP automatically) |
-| `npm run preview` | serve the built site |
-| `npm run shotlist` | regenerate `SHOTLIST.md` (photos still to be taken) |
+| `npm install` | εγκατάσταση εξαρτήσεων |
+| `npm run dev` | τοπικός server στο http://localhost:4321 |
+| `npm run build` | χτίσιμο στο `dist/` (οι εικόνες γίνονται WebP αυτόματα) |
+| `npm run preview` | προβολή του τελικού build |
+| `npm run photos:import` | εισαγωγή φωτογραφιών από το `photos-inbox/` |
+| `npm run photos:list` | ανανέωση του `PHOTOS.md` |
 
-## Where things are
-- `src/data/site.ts` – phones, email, address, hours, menu
-- `src/data/services.ts` – the 7 services (text, bullets, photos) → one page each
-- `src/data/photos.ts` – **every photo on the site**. Placeholders live here
-- `src/assets/photos/` – photo files (drop new ones here)
-- `src/pages/` – pages. URLs `/exoplismos/`, `/schetika-me-emas/`, `/epikoinonia/` are the same as the old Webnode site
-- `src/styles/global.css` – colours (`--orange` = logo orange `#FE9300`, greens) and layout
-- `SHOTLIST.md` – what to photograph, and where each photo goes
+## Πώς προσθέτω φωτογραφίες (χωρίς κώδικα)
+1. Ονομάστε κάθε αρχείο με το **id** της θέσης του (π.χ. `ph-team.jpg`, `svc-pruning.jpg`). Τα ids είναι στο `PHOTOS.md`.
+2. Ρίξτε τα στον φάκελο `photos-inbox/` (πλήρες μέγεθος DSLR, jpg/png/webp).
+3. `npm run photos:import`
+4. `git add -A && git commit -m "Add photos" && git push`
 
-## Replacing a placeholder with a real photo
-1. Put the file in `src/assets/photos/` (any size – it is resized at build time)
-2. In `src/data/photos.ts` set `file: 'name.jpg'` and `kind: 'final'` for that id
-3. Push → the site rebuilds
+Νέες φωτογραφίες για το gallery: `gallery-8.jpg`, `gallery-9.jpg`, … (εμφανίζονται αυτόματα στα «Έργα»).
 
-## Deploy (Netlify) and move the domain off Webnode
-1. Push this folder to a GitHub repo and import it in Netlify (build `npm run build`, publish `dist` – already in `netlify.toml`).
-2. Contact form: it sends through [Web3Forms](https://web3forms.com) (key in `src/data/site.ts`, `web3formsKey`). Requests arrive by email at the address that was used to create the key. To change the recipient, create a new key for the new address and replace it.
-3. Domain: add `www.hellas-green.gr` in Netlify → Domain management, then at the domain registrar change the DNS records
-   (CNAME `www` → the `*.netlify.app` address Netlify shows, and the apex/`@` record as Netlify instructs). Do this only when the new site is approved, because it switches the live site.
-4. Cancel / downgrade the Webnode plan **after** the new site is live – and keep the domain registration separate from Webnode.
+## Πού βρίσκονται τα πράγματα
+- `src/data/site.ts` – τηλέφωνα, email, διεύθυνση, ώρες, μενού, κλειδί Web3Forms
+- `src/data/services.ts` – οι 7 υπηρεσίες (κείμενα, φωτογραφίες) → μία σελίδα η καθεμία
+- `src/data/photos.ts` – κάθε θέση φωτογραφίας (id, τίτλος, alt, οδηγία λήψης)
+- `src/assets/photos/` – τα αρχεία των φωτογραφιών
+- `src/pages/` – οι σελίδες · `src/styles/global.css` – χρώματα και εμφάνιση (`--orange` = `#FE9300` του λογοτύπου)
+
+## Φόρμα επικοινωνίας
+Στέλνει μέσω [Web3Forms](https://web3forms.com) (κλειδί στο `src/data/site.ts`, `web3formsKey`).
+Τα αιτήματα έρχονται με email στη διεύθυνση που χρησιμοποιήθηκε για το κλειδί. Για άλλον παραλήπτη φτιάξτε νέο κλειδί και αντικαταστήστε το.
+
+## Deploy (Netlify) και μεταφορά του domain από τη Webnode
+1. Το repo είναι συνδεδεμένο με το Netlify· κάθε `git push` στο `main` χτίζει και δημοσιεύει το site (ρυθμίσεις στο `netlify.toml`).
+2. Domain: στο Netlify → Domain management προσθέστε το `www.hellas-green.gr` και στον registrar αλλάξτε τα DNS
+   (CNAME `www` → η διεύθυνση `*.netlify.app` που δίνει το Netlify, και το apex όπως υποδεικνύει το Netlify).
+   Κάντε το μόνο όταν το νέο site έχει εγκριθεί, γιατί αντικαθιστά το live site.
+3. Ακυρώστε/υποβαθμίστε το πλάνο της Webnode **μετά** που το νέο site είναι live. Το domain να μένει εγγεγραμμένο ξεχωριστά από τη Webnode.
