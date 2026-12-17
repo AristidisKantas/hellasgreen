@@ -58,15 +58,17 @@ import { serviceOptions } from '../data/services';
       <div class="form-card" id="prosfora" data-reveal>
         <h2 style="font-size:1.6rem">Ζητήστε προσφορά</h2>
         <p class="lead" style="font-size:1rem">Συμπληρώστε τη φόρμα και θα σας καλέσουμε.</p>
-        <form
-          name="prosfora"
-          method="POST"
-          action="/efharisto/"
-          data-netlify="true"
-          netlify-honeypot="bot-field"
-        >
-          <input type="hidden" name="form-name" value="prosfora" />
-          <p class="hp"><label>Μην συμπληρώσετε: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+        <div class="form-success" id="form-success" role="status" tabindex="-1" hidden>
+          <Icon name="check" size={36} />
+          <h3>Ευχαριστούμε!</h3>
+          <p>Λάβαμε το αίτημά σας και θα επικοινωνήσουμε μαζί σας το συντομότερο.</p>
+          <p>Αν είναι επείγον, καλέστε μας στο <a href={`tel:${site.phones[0].tel}`}>{site.phones[0].display}</a>.</p>
+        </div>
+        <form id="quote-form" method="POST" action="https://api.web3forms.com/submit">
+          <input type="hidden" name="access_key" value={site.web3formsKey} />
+          <input type="hidden" name="subject" value="Νέο αίτημα προσφοράς – hellas-green.gr" />
+          <input type="hidden" name="from_name" value="Hellas Green (website)" />
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div class="form-grid">
             <div>
               <label for="name">Όνομα</label>
@@ -94,6 +96,10 @@ import { serviceOptions } from '../data/services';
             </div>
             <div class="full">
               <button class="btn btn-primary btn-lg" type="submit">Αποστολή <Icon name="arrow" size={20} /></button>
+              <p class="form-error" id="form-error" role="alert" hidden>
+                Δεν ήταν δυνατή η αποστολή. Παρακαλούμε δοκιμάστε ξανά ή καλέστε μας στο
+                <a href={`tel:${site.phones[0].tel}`}>{site.phones[0].display}</a>.
+              </p>
               <p class="form-note">Τα στοιχεία σας χρησιμοποιούνται μόνο για να επικοινωνήσουμε μαζί σας.</p>
             </div>
           </div>
@@ -110,5 +116,39 @@ import { serviceOptions } from '../data/services';
       const opt = [...sel.options].find((o) => o.value === wanted);
       if (opt) sel.value = opt.value;
     }
+
+    // Send the request with fetch so the visitor stays on the page.
+    // Without JavaScript the form still works: it posts to Web3Forms directly.
+    const form = document.querySelector<HTMLFormElement>('#quote-form');
+    const ok = document.querySelector<HTMLElement>('#form-success');
+    const err = document.querySelector<HTMLElement>('#form-error');
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      const label = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = 'Αποστολή…';
+      if (err) err.hidden = true;
+      try {
+        const data = Object.fromEntries(new FormData(form).entries());
+        if (!data.email) delete data.email; // optional field
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const json = await res.json();
+        if (!res.ok || !json.success) throw new Error(json.message || 'send failed');
+        form.hidden = true;
+        if (ok) {
+          ok.hidden = false;
+          ok.focus();
+        }
+      } catch {
+        if (err) err.hidden = false;
+        btn.disabled = false;
+        btn.innerHTML = label;
+      }
+    });
   </script>
 </Base>

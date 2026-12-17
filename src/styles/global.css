@@ -938,6 +938,36 @@ textarea:focus {
   color: var(--muted);
   margin: 0.25rem 0 0;
 }
+.form-success {
+  text-align: center;
+  padding: 1.5rem 0.5rem;
+}
+.form-success[hidden],
+form[hidden],
+.form-error[hidden] {
+  display: none;
+}
+.form-success .icon {
+  margin: 0 auto 0.75rem;
+  width: 64px;
+  height: 64px;
+  padding: 14px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: #1f1300;
+  stroke-width: 3;
+}
+.form-error {
+  margin: 0 0 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  background: #fdecea;
+  color: #8a1c14;
+  font-weight: 600;
+}
+.form-error a {
+  color: inherit;
+}
 .map-link {
   display: inline-flex;
   align-items: center;

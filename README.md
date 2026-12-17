@@ -27,7 +27,7 @@ Static, fast site built with [Astro](https://astro.build). Greek, mobile-first, 
 
 ## Deploy (Netlify) and move the domain off Webnode
 1. Push this folder to a GitHub repo and import it in Netlify (build `npm run build`, publish `dist` – already in `netlify.toml`).
-2. Contact form: Netlify Forms picks up the `prosfora` form automatically. In Netlify → Forms → Notifications add the email that should receive requests.
+2. Contact form: it sends through [Web3Forms](https://web3forms.com) (key in `src/data/site.ts`, `web3formsKey`). Requests arrive by email at the address that was used to create the key. To change the recipient, create a new key for the new address and replace it.
 3. Domain: add `www.hellas-green.gr` in Netlify → Domain management, then at the domain registrar change the DNS records
    (CNAME `www` → the `*.netlify.app` address Netlify shows, and the apex/`@` record as Netlify instructs). Do this only when the new site is approved, because it switches the live site.
 4. Cancel / downgrade the Webnode plan **after** the new site is live – and keep the domain registration separate from Webnode.
