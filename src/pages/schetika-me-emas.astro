@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+---
+
+<Base
+  title="Σχετικά με εμάς | Hellas Green – Η ιστορία μας"
+  description="Η Hellas Green Ο.Ε. συνεχίζει από το 2017 τη δραστηριότητα του Σταύρου Κουτσούκου, που εργάζεται στον χώρο των δέντρων από το 2002. Δημόσια και ιδιωτικά έργα πρασίνου."
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="crumbs"><a href="/">Αρχική</a><span>›</span>Σχετικά με εμάς</p>
+      <span class="eyebrow">Σχετικά με εμάς</span>
+      <h1>Η ιστορία μας</h1>
+      <p class="lead">Δουλεύουμε με τα δέντρα και το πράσινο από το {site.since}.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="prose" data-reveal>
+        <h2>HELLAS GREEN</h2>
+        <p>
+          Η εταιρεία κατασκευάζει δημόσια και ιδιωτικά έργα πρασίνου και ιδρύθηκε το {site.founded}. Αποτελεί τη
+          συνέχεια της δραστηριότητας του Σταύρου Κουτσούκου, ο οποίος διαχειρίζεται την Ο.Ε. και ασχολείται με τα
+          δέντρα από το {site.since}, αρχικά ως ατομική επιχείρηση.
+        </p>
+        <p>
+          Μαζί του δουλεύει ο Αλέξιος Κουτσούκος, χειριστής μηχανημάτων έργου με πολλά χρόνια εμπειρίας. Η εταιρεία
+          είναι εγγεγραμμένη στο Γενικό Εμπορικό Μητρώο (Γ.Ε.ΜΗ.).
+        </p>
+        <p>
+          Έχουμε αναλάβει και παραδώσει ολοκληρωμένα και εγκαίρως έργα για πολλούς δημόσιους φορείς, καθώς και
+          ιδιωτικά έργα.
+        </p>
+        <a class="btn btn-primary" href="/epikoinonia/">Επικοινωνήστε μαζί μας <Icon name="arrow" size={18} /></a>
+      </div>
+      <div class="grid" style="grid-template-columns: 1fr 1fr; align-items: end" data-reveal>
+        <Photo id="stavros-portrait" ratio="3 / 4" sizes="(min-width: 900px) 280px, 50vw" position="50% 25%" />
+        <Photo id="stavros-cab" ratio="3 / 4" sizes="(min-width: 900px) 280px, 50vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Τι κάνουμε</span>
+        <h2>Δημόσια έργα και ιδιωτικές εργασίες</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card" data-reveal>
+          <div class="card-body">
+            <h3>Δημόσια έργα πρασίνου</h3>
+            <p>Διαμόρφωση, συντήρηση, επίβλεψη και κλάδεμα. Διαμόρφωση κοινόχρηστων δημόσιων χώρων πρασίνου.</p>
+          </div>
+        </div>
+        <div class="card" data-reveal>
+          <div class="card-body">
+            <h3>Καθαριότητα και αποκατάσταση</h3>
+            <p>Συλλογή απορριμμάτων, μπάζων και ογκωδών αντικειμένων. Αποκατάσταση χώρων ανεξέλεγκτης απόρριψης.</p>
+          </div>
+        </div>
+        <div class="card" data-reveal>
+          <div class="card-body">
+            <h3>Οικοδομικές εργασίες</h3>
+            <p>Αναλαμβάνουμε και οικοδομικές εργασίες σε συνδυασμό με τα έργα πρασίνου.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head center" data-reveal>
+        <span class="eyebrow">Η ομάδα</span>
+        <h2>Οι άνθρωποι πίσω από τη δουλειά</h2>
+      </div>
+      <div class="grid grid-3" style="max-width:960px;margin-inline:auto">
+        <div class="person" data-reveal>
+          <Photo id="ph-team" ratio="4 / 3" />
+        </div>
+        <div class="person" data-reveal>
+          <Photo id="ph-alexios" ratio="4 / 3" position="50% 25%" />
+          <h3>Αλέξιος Κουτσούκος</h3>
+          <p>Χειριστής μηχανημάτων έργου</p>
+        </div>
+        <div class="person" data-reveal>
+          <Photo id="stavros-portrait" ratio="4 / 3" position="50% 20%" />
+          <h3>Σταύρος Κουτσούκος</h3>
+          <p>Διαχειριστής της Ο.Ε.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

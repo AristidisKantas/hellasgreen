@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { serviceOptions } from '../data/services';
+---
+
+<Base
+  title="Επικοινωνία | Hellas Green – Ζητήστε προσφορά, Πάτρα"
+  description="Επικοινωνήστε με τη Hellas Green στην Ελικίστρα Πάτρας. Τηλέφωνα 694 600 8986 και 697 889 0881. Ζητήστε προσφορά για κλάδεμα, αποψίλωση, χωματουργικά ή μίσθωση μηχανημάτων."
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="crumbs"><a href="/">Αρχική</a><span>›</span>Επικοινωνία</p>
+      <span class="eyebrow">Επικοινωνία</span>
+      <h1>Επικοινωνήστε μαζί μας</h1>
+      <p class="lead">Καλέστε μας ή στείλτε μας ένα μήνυμα. Θα επικοινωνήσουμε μαζί σας το συντομότερο.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div data-reveal>
+        <ul class="contact-list">
+          {
+            site.phones.map((p) => (
+              <li>
+                <span class="ico"><Icon name="phone" /></span>
+                <div><small>Τηλέφωνο</small><a href={`tel:${p.tel}`}>{p.display}</a></div>
+              </li>
+            ))
+          }
+          <li>
+            <span class="ico"><Icon name="mail" /></span>
+            <div><small>Email</small><a href={`mailto:${site.email}`}>{site.email}</a></div>
+          </li>
+          <li>
+            <span class="ico"><Icon name="pin" /></span>
+            <div>
+              <small>Διεύθυνση</small>
+              <strong>{site.address.street}, {site.address.postalCode} {site.address.city}</strong>
+            </div>
+          </li>
+          <li>
+            <span class="ico"><Icon name="clock" /></span>
+            <div><small>Ώρες λειτουργίας</small><strong>{site.hours}</strong></div>
+          </li>
+        </ul>
+        <a class="map-link" href={site.mapUrl} target="_blank" rel="noopener">
+          <Icon name="pin" size={20} /> Άνοιγμα στους Χάρτες Google
+        </a>
+        <div style="margin-top:1.5rem">
+          <Photo id="ph-contact" ratio="3 / 2" />
+        </div>
+      </div>
+
+      <div class="form-card" id="prosfora" data-reveal>
+        <h2 style="font-size:1.6rem">Ζητήστε προσφορά</h2>
+        <p class="lead" style="font-size:1rem">Συμπληρώστε τη φόρμα και θα σας καλέσουμε.</p>
+        <form
+          name="prosfora"
+          method="POST"
+          action="/efharisto/"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+        >
+          <input type="hidden" name="form-name" value="prosfora" />
+          <p class="hp"><label>Μην συμπληρώσετε: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+          <div class="form-grid">
+            <div>
+              <label for="name">Όνομα</label>
+              <input id="name" name="name" type="text" autocomplete="name" required />
+            </div>
+            <div>
+              <label for="phone">Τηλέφωνο</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required />
+            </div>
+            <div class="full">
+              <label for="email">Email <span class="opt">(προαιρετικό)</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" />
+            </div>
+            <div class="full">
+              <label for="service">Επιλέξτε εργασία</label>
+              <select id="service" name="service" required>
+                <option value="" disabled selected>— Επιλέξτε —</option>
+                {serviceOptions.map((o) => <option value={o}>{o}</option>)}
+                <option value="Άλλο">Άλλο</option>
+              </select>
+            </div>
+            <div class="full">
+              <label for="message">Μήνυμα</label>
+              <textarea id="message" name="message" placeholder="Περιγράψτε μας την εργασία και πού βρίσκεται ο χώρος."></textarea>
+            </div>
+            <div class="full">
+              <button class="btn btn-primary btn-lg" type="submit">Αποστολή <Icon name="arrow" size={20} /></button>
+              <p class="form-note">Τα στοιχεία σας χρησιμοποιούνται μόνο για να επικοινωνήσουμε μαζί σας.</p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Pre-select the service when arriving from a service page (?ypiresia=...)
+    const wanted = new URLSearchParams(location.search).get('ypiresia');
+    const sel = document.querySelector<HTMLSelectElement>('#service');
+    if (wanted && sel) {
+      const opt = [...sel.options].find((o) => o.value === wanted);
+      if (opt) sel.value = opt.value;
+    }
+  </script>
+</Base>

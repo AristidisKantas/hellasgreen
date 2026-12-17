@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import { getLogo } from '../lib/photo';
+import { nav, site } from '../data/site';
+import { services } from '../data/services';
+import Icon from './Icon.astro';
+
+const logo = getLogo();
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <Image src={logo} alt="Hellas Green" height={52} width={Math.round(52 * (logo.width / logo.height))} loading="lazy" />
+      <p>
+        Έργα πρασίνου, κλάδεμα υψηλών δέντρων και χωματουργικά για δημόσιους φορείς, επιχειρήσεις και ιδιώτες —
+        από το {site.since}.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="footer-h">Υπηρεσίες</h2>
+      <ul class="footer-list">
+        {services.map((s) => <li><a href={`/ypiresies/${s.slug}/`}>{s.title}</a></li>)}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="footer-h">Σελίδες</h2>
+      <ul class="footer-list">
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="footer-h">Επικοινωνία</h2>
+      <ul class="footer-contact">
+        <li>
+          <Icon name="pin" size={18} />
+          <span>{site.address.street}, {site.address.postalCode} {site.address.city}</span>
+        </li>
+        {
+          site.phones.map((p) => (
+            <li>
+              <Icon name="phone" size={18} />
+              <a href={`tel:${p.tel}`}>{p.display}</a>
+            </li>
+          ))
+        }
+        <li>
+          <Icon name="mail" size={18} />
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </li>
+        <li>
+          <Icon name="clock" size={18} />
+          <span>{site.hours}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© {year} {site.legalName} · Εγγεγραμμένη στο Γ.Ε.ΜΗ.</span>
+    <a href="#top">Πάνω ↑</a>
+  </div>
+</footer>

@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services } from '../../data/services';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const others = services.filter((s) => s.slug !== service.slug);
+---
+
+<Base title={`${service.seoTitle} | Hellas Green`} description={service.seoDescription}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="crumbs">
+        <a href="/">Αρχική</a><span>›</span><a href="/ypiresies/">Υπηρεσίες</a><span>›</span>{service.title}
+      </p>
+      <span class="eyebrow">Υπηρεσίες</span>
+      <h1>{service.title}</h1>
+      <p class="lead">{service.short}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div data-reveal>
+        <h2>Τι αναλαμβάνουμε</h2>
+        <p class="lead">{service.intro}</p>
+        <ul class="checklist">
+          {service.bullets.map((b) => <li><Icon name="check" size={24} />{b}</li>)}
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href={`/epikoinonia/?ypiresia=${encodeURIComponent(service.title)}#prosfora`}>
+            Ζητήστε προσφορά <Icon name="arrow" size={20} />
+          </a>
+        </div>
+      </div>
+      <div data-reveal>
+        <Photo id={service.photo} ratio="4 / 5" sizes="(min-width: 900px) 560px, 100vw" eager />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" style="padding-block: clamp(2.5rem,5vw,4rem)">
+    <div class="container grid grid-2">
+      <Photo id={service.detailPhoto} ratio="4 / 3" sizes="(min-width: 900px) 560px, 100vw" />
+      <div style="align-self:center" data-reveal>
+        <h2>Γιατί Hellas Green</h2>
+        <ul class="checklist">
+          <li><Icon name="check" size={24} />Εμπειρία στα έργα πρασίνου από το 2002</li>
+          <li><Icon name="check" size={24} />Δικός μας εξοπλισμός και έμπειρο προσωπικό</li>
+          <li><Icon name="check" size={24} />Εργασία σε δημόσιους και ιδιωτικούς χώρους</li>
+          <li><Icon name="check" size={24} />Καθαρός χώρος μετά το τέλος της εργασίας</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Άλλες υπηρεσίες</h2>
+      </div>
+      <div class="grid grid-3">
+        {
+          others.slice(0, 3).map((s) => (
+            <a class="card" href={`/ypiresies/${s.slug}/`}>
+              <Photo id={s.photo} ratio="4 / 3" />
+              <div class="card-body">
+                <h3><Icon name={s.icon} size={22} />{s.title}</h3>
+                <span class="more">Δείτε περισσότερα <Icon name="arrow" size={18} /></span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

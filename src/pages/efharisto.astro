@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Ευχαριστούμε | Hellas Green" description="Λάβαμε το μήνυμά σας και θα επικοινωνήσουμε σύντομα μαζί σας." noindex>
+  <section class="section">
+    <div class="container prose" style="text-align:center;margin-inline:auto">
+      <span class="eyebrow">Το μήνυμά σας εστάλη</span>
+      <h1>Ευχαριστούμε!</h1>
+      <p class="lead">Λάβαμε το αίτημά σας και θα επικοινωνήσουμε μαζί σας το συντομότερο.</p>
+      <p>Αν είναι επείγον, καλέστε μας στο <a href={`tel:${site.phones[0].tel}`}>{site.phones[0].display}</a>.</p>
+      <a class="btn btn-primary" href="/">Επιστροφή στην αρχική <Icon name="arrow" size={18} /></a>
+    </div>
+  </section>
+</Base>

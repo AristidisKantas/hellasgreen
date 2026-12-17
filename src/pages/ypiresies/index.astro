@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services } from '../../data/services';
+---
+
+<Base
+  title="Υπηρεσίες | Hellas Green – Κλάδεμα, αποψιλώσεις, χωματουργικά στην Πάτρα"
+  description="Οι υπηρεσίες της Hellas Green: κλάδεμα υψηλών δέντρων, συντήρηση πρασίνου, αποψιλώσεις, μίσθωση μηχανημάτων, χωματουργικά, καθαρισμοί και θρυμματισμός κλαδιών."
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="crumbs"><a href="/">Αρχική</a><span>›</span>Υπηρεσίες</p>
+      <span class="eyebrow">Υπηρεσίες</span>
+      <h1>Οι υπηρεσίες μας</h1>
+      <p class="lead">
+        Επτά υπηρεσίες, ένα συνεργείο, δικός μας εξοπλισμός. Επιλέξτε αυτό που χρειάζεστε ή πείτε μας το πρόβλημά σας.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid grid-3">
+      {
+        services.map((s) => (
+          <a class="card" href={`/ypiresies/${s.slug}/`} data-reveal>
+            <Photo id={s.photo} ratio="4 / 3" sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" />
+            <div class="card-body">
+              <h3><Icon name={s.icon} size={22} />{s.title}</h3>
+              <p>{s.short}</p>
+              <span class="more">Δείτε περισσότερα <Icon name="arrow" size={18} /></span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

@@ -1,0 +1,31 @@
+export const site = {
+  name: 'Hellas Green',
+  legalName: 'HELLAS GREEN Ο.Ε.',
+  url: 'https://www.hellas-green.gr',
+  tagline: 'Έργα πρασίνου',
+  since: 2002,
+  founded: 2017,
+  phones: [
+    { display: '694 600 8986', tel: '+306946008986' },
+    { display: '697 889 0881', tel: '+306978890881' },
+  ],
+  email: 'stauroskoutsouk@gmail.com',
+  address: {
+    street: 'Ελικίστρα',
+    postalCode: '26500',
+    city: 'Πάτρα',
+    region: 'Αχαΐα',
+    country: 'GR',
+  },
+  hours: 'Δευτέρα – Κυριακή, 08:00 – 21:00',
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=%CE%95%CE%BB%CE%B9%CE%BA%CE%AF%CF%83%CF%84%CF%81%CE%B1+%CE%A0%CE%AC%CF%84%CF%81%CE%B1',
+} as const;
+
+export const nav = [
+  { href: '/', label: 'Αρχική' },
+  { href: '/ypiresies/', label: 'Υπηρεσίες' },
+  { href: '/exoplismos/', label: 'Εξοπλισμός' },
+  { href: '/erga/', label: 'Έργα' },
+  { href: '/schetika-me-emas/', label: 'Σχετικά με εμάς' },
+  { href: '/epikoinonia/', label: 'Επικοινωνία' },
+] as const;

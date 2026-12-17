@@ -1,0 +1,66 @@
+---
+/**
+ * <Photo id="..."/> renders the photo registered in src/data/photos.ts.
+ * Placeholders render a clearly labelled box showing the title of the photo
+ * that still has to be taken.
+ */
+import { Image } from 'astro:assets';
+import { getPhoto } from '../lib/photo';
+import Icon from './Icon.astro';
+
+interface Props {
+  id: string;
+  ratio?: string;
+  sizes?: string;
+  widths?: number[];
+  eager?: boolean;
+  class?: string;
+  position?: string;
+  caption?: boolean;
+}
+const {
+  id,
+  ratio = '4 / 3',
+  sizes = '(min-width: 1024px) 400px, 100vw',
+  widths = [400, 640, 900, 1200],
+  eager = false,
+  class: cls = '',
+  position = 'center',
+  caption = false,
+} = Astro.props;
+
+const { def, img } = getPhoto(id);
+---
+
+{
+  img ? (
+    <figure class={`photo ${cls}`} style={`aspect-ratio:${ratio}`}>
+      <Image
+        src={img}
+        alt={def.alt}
+        widths={widths}
+        sizes={sizes}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : 'auto'}
+        decoding="async"
+        format="webp"
+        quality={76}
+        style={`object-position:${position}`}
+      />
+      {caption && <figcaption>{def.title}</figcaption>}
+    </figure>
+  ) : (
+    <div
+      class={`photo photo--placeholder ${cls}`}
+      style={`aspect-ratio:${ratio}`}
+      role="img"
+      aria-label={`Θέση φωτογραφίας: ${def.title}`}
+      data-photo-id={id}
+    >
+      <Icon name="camera" size={34} />
+      <span class="ph-kicker">Θέση φωτογραφίας</span>
+      <strong class="ph-title">{def.title}</strong>
+      <span class="ph-note">Θα προστεθεί σύντομα</span>
+    </div>
+  )
+}

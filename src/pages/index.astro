@@ -1,0 +1,191 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { services } from '../data/services';
+import { site } from '../data/site';
+
+const phone = site.phones[0];
+---
+
+<Base
+  title="Hellas Green | Έργα πρασίνου, κλάδεμα δέντρων & χωματουργικά στην Πάτρα"
+  description="Κλάδεμα υψηλών δέντρων, συντήρηση πρασίνου, αποψιλώσεις, χωματουργικά και μίσθωση μηχανημάτων στην Πάτρα και την Αχαΐα. Από το 2002, για δημόσια και ιδιωτικά έργα."
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Έργα πρασίνου · Πάτρα &amp; Αχαΐα</span>
+        <h1>Φροντίζουμε το πράσινο. <em>Με εμπειρία από το {site.since}.</em></h1>
+        <p class="lead">
+          Κλάδεμα υψηλών δέντρων, συντήρηση πρασίνου, αποψιλώσεις και χωματουργικά για δημόσιους φορείς,
+          επιχειρήσεις και ιδιώτες — με δικό μας στόλο μηχανημάτων.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="/epikoinonia/#prosfora">Ζητήστε προσφορά <Icon name="arrow" size={20} /></a>
+          <a class="btn btn-outline btn-lg" href={`tel:${phone.tel}`}><Icon name="phone" size={20} /> {phone.display}</a>
+        </div>
+        <ul class="badges">
+          <li><Icon name="check" size={18} /> Δημόσια &amp; ιδιωτικά έργα</li>
+          <li><Icon name="check" size={18} /> Δικός μας εξοπλισμός</li>
+          <li><Icon name="check" size={18} /> Εγγεγραμμένη στο Γ.Ε.ΜΗ.</li>
+        </ul>
+      </div>
+      <div class="hero-media">
+        <Photo
+          id="hero-tractor"
+          ratio="4 / 5"
+          eager
+          widths={[480, 720, 960, 1200]}
+          sizes="(min-width: 900px) 520px, 100vw"
+        />
+        <div class="hero-badge" aria-hidden="true">
+          <strong>από το {site.since}</strong>
+          <span>στα έργα πρασίνου</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="section" style="padding-block: clamp(2rem,4vw,3rem)">
+    <div class="container trust" data-reveal>
+      <div class="trust-item">
+        <span class="ico"><Icon name="calendar" /></span>
+        <div><strong>Από το {site.since}</strong><span>Εμπειρία στα έργα πρασίνου και τα δέντρα</span></div>
+      </div>
+      <div class="trust-item">
+        <span class="ico"><Icon name="truck" /></span>
+        <div><strong>Δικός μας στόλος</strong><span>Καλαθοφόρα, γερανοφόρο, JCB, τρακτέρ, κλαδοθρυμματιστές</span></div>
+      </div>
+      <div class="trust-item">
+        <span class="ico"><Icon name="award" /></span>
+        <div><strong>Δημόσια &amp; ιδιωτικά έργα</strong><span>Συνέπεια και τήρηση των χρονοδιαγραμμάτων</span></div>
+      </div>
+      <div class="trust-item">
+        <span class="ico"><Icon name="shield" /></span>
+        <div><strong>Νόμιμη εταιρεία</strong><span>Ο.Ε. εγγεγραμμένη στο Γ.Ε.ΜΗ.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section section--tint" id="ypiresies">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Οι υπηρεσίες μας</span>
+        <h2>Ό,τι χρειάζεται ο χώρος σας, από ένα συνεργείο</h2>
+        <p class="lead">
+          Από ένα κλάδεμα σε ψηλό δέντρο μέχρι τον καθαρισμό και τη διαμόρφωση ενός ολόκληρου οικοπέδου.
+        </p>
+      </div>
+      <div class="grid grid-3">
+        {
+          services.map((s) => (
+            <a class="card" href={`/ypiresies/${s.slug}/`} data-reveal>
+              <Photo id={s.photo} ratio="4 / 3" sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" />
+              <div class="card-body">
+                <h3><Icon name={s.icon} size={22} />{s.title}</h3>
+                <p>{s.short}</p>
+                <span class="more">Δείτε περισσότερα <Icon name="arrow" size={18} /></span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLIC WORKS -->
+  <section class="section">
+    <div class="container split">
+      <div data-reveal>
+        <span class="eyebrow">Δημόσια &amp; ιδιωτικά έργα</span>
+        <h2>Δουλεύουμε με συνέπεια, για δημόσιους φορείς και ιδιώτες</h2>
+        <p class="lead">
+          Η Hellas Green κατασκευάζει δημόσια και ιδιωτικά έργα πρασίνου. Διαθέτουμε καταρτισμένο και έμπειρο
+          εργατοτεχνικό προσωπικό και επιστημονικούς συνεργάτες διαφόρων ειδικοτήτων για την εκτέλεση των εργολαβιών.
+        </p>
+        <ul class="checklist">
+          <li><Icon name="check" size={24} /> Διαμόρφωση, συντήρηση, επίβλεψη και κλάδεμα έργων πρασίνου</li>
+          <li><Icon name="check" size={24} /> Αποκατάσταση χώρων όπου έχουν απορριφθεί υλικά ανεξέλεγκτα</li>
+          <li><Icon name="check" size={24} /> Συλλογή απορριμμάτων, μπάζων και ογκωδών αντικειμένων</li>
+          <li><Icon name="check" size={24} /> Έργα που παραδίδονται ολοκληρωμένα και εγκαίρως</li>
+        </ul>
+        <a class="btn btn-green" href="/schetika-me-emas/">Γνωρίστε μας <Icon name="arrow" size={18} /></a>
+      </div>
+      <div class="grid" style="grid-template-columns: 1fr 1fr; align-items: end" data-reveal>
+        <Photo id="public-works" ratio="3 / 4" sizes="(min-width: 900px) 280px, 50vw" />
+        <Photo id="volvo-loader" ratio="3 / 4" sizes="(min-width: 900px) 280px, 50vw" position="50% 30%" />
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPMENT -->
+  <section class="section section--green">
+    <div class="container split split--reverse">
+      <div data-reveal>
+        <span class="eyebrow">Εξοπλισμός</span>
+        <h2>Ο δικός μας στόλος, έτοιμος για κάθε έργο</h2>
+        <p class="lead" style="color:#c8dccf">
+          Φορτηγά, γερανοφόρο, καλαθοφόρα οχήματα, JCB, τρακτέρ, αυτοκινούμενος κλαδοθρυμματιστής και καταστροφείς κλαδιών.
+          Έτσι δεν εξαρτιόμαστε από τρίτους και δεσμευόμαστε σε χρόνους.
+        </p>
+        <a class="btn btn-primary" href="/exoplismos/">Δείτε τον εξοπλισμό <Icon name="arrow" size={18} /></a>
+      </div>
+      <div data-reveal>
+        <Photo id="svc-rental" ratio="4 / 3" sizes="(min-width: 900px) 560px, 100vw" />
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Έργα</span>
+        <h2>Δείτε πώς γίνεται η δουλειά</h2>
+        <p class="lead">Λίγες από τις εργασίες μας. Περισσότερες φωτογραφίες θα προστίθενται συνεχώς.</p>
+      </div>
+      <div class="grid grid-3" data-reveal>
+        <Photo id="ph-before-after-1" ratio="4 / 3" />
+        <Photo id="ph-before-after-2" ratio="4 / 3" />
+        <Photo id="ph-before-after-3" ratio="4 / 3" />
+        <Photo id="svc-pruning-2" ratio="4 / 3" caption position="50% 40%" />
+        <Photo id="gallery-1" ratio="4 / 3" caption position="50% 40%" />
+        <Photo id="gallery-3" ratio="4 / 3" caption />
+      </div>
+      <p style="text-align:center;margin-top:2rem">
+        <a class="btn btn-outline" href="/erga/">Όλα τα έργα <Icon name="arrow" size={18} /></a>
+      </p>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-head center" data-reveal>
+        <span class="eyebrow">Πώς δουλεύουμε</span>
+        <h2>Τρία απλά βήματα</h2>
+      </div>
+      <ol class="steps" data-reveal>
+        <li>
+          <h3>Επικοινωνείτε μαζί μας</h3>
+          <p>Καλέστε μας ή συμπληρώστε τη φόρμα και πείτε μας τι χρειάζεστε και πού βρίσκεται ο χώρος.</p>
+        </li>
+        <li>
+          <h3>Συζητάμε και σας δίνουμε προσφορά</h3>
+          <p>Βλέπουμε την εργασία, σας προτείνουμε τη σωστή λύση και συμφωνούμε χρόνο και κόστος.</p>
+        </li>
+        <li>
+          <h3>Εκτελούμε και καθαρίζουμε</h3>
+          <p>Η ομάδα μας ολοκληρώνει την εργασία με τα δικά μας μηχανήματα και αφήνει τον χώρο καθαρό.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

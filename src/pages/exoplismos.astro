@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const equipment = [
+  {
+    photo: 'eq-dump',
+    title: 'Φορτηγά οχήματα',
+    text: 'Μεταφορά κλαδιών, μπάζων, χωμάτων και υλικών από και προς τον χώρο του έργου.',
+  },
+  {
+    photo: 'eq-crane',
+    title: 'Γερανοφόρο όχημα',
+    text: 'Ανύψωση και φόρτωση βαρέων αντικειμένων, κορμών και υλικών.',
+  },
+  {
+    photo: 'eq-basket',
+    title: 'Καλαθοφόρα οχήματα',
+    text: 'Ασφαλής πρόσβαση σε ύψος για κλάδεμα και κοπή υψηλών δέντρων.',
+  },
+  {
+    photo: 'eq-jcb',
+    title: 'Μηχάνημα JCB',
+    text: 'Εκσκαφές, φορτώσεις και διαμόρφωση χώρων.',
+  },
+  {
+    photo: 'eq-chipper',
+    title: 'Αυτοκινούμενος κλαδοθρυμματιστής',
+    text: 'Θρυμματισμός κλαδιών επιτόπου, ώστε ο χώρος να μένει καθαρός.',
+  },
+  {
+    photo: 'eq-tractor',
+    title: 'Τρακτέρ',
+    text: 'Μεταφορές και εργασίες αποψίλωσης και χλοοκοπής, με διάφορα εργαλεία.',
+  },
+  {
+    photo: 'eq-mulcher',
+    title: 'Αυτοκινούμενοι καταστροφείς κλαδιών',
+    text: 'Κοπή και καταστροφή κλαδιών και χαμηλής βλάστησης σε μεγάλες εκτάσεις.',
+  },
+];
+---
+
+<Base
+  title="Εξοπλισμός | Hellas Green – Καλαθοφόρα, JCB, τρακτέρ, κλαδοθρυμματιστές"
+  description="Ο εξοπλισμός της Hellas Green: φορτηγά, γερανοφόρο, καλαθοφόρα, JCB, τρακτέρ, κλαδοθρυμματιστής και καταστροφείς κλαδιών. Διαθέσιμα και για μίσθωση."
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="crumbs"><a href="/">Αρχική</a><span>›</span>Εξοπλισμός</p>
+      <span class="eyebrow">Εξοπλισμός</span>
+      <h1>Ο εξοπλισμός μας</h1>
+      <p class="lead">Η εταιρεία διαθέτει τον παρακάτω εξοπλισμό για την εκτέλεση των έργων της. Ρωτήστε μας για διαθεσιμότητα και μίσθωση.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-3">
+        {
+          equipment.map((e) => (
+            <article class="card equip-card" data-reveal>
+              <Photo id={e.photo} ratio="4 / 3" sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" />
+              <div class="card-body">
+                <h3>{e.title}</h3>
+                <p>{e.text}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" style="padding-block: clamp(2.5rem,5vw,4rem)">
+    <div class="container" data-reveal>
+      <Photo id="ph-fleet-aerial" ratio="21 / 9" sizes="(min-width: 1200px) 1200px, 100vw" />
+    </div>
+  </section>
+
+  <CtaBand
+    title="Χρειάζεστε μηχάνημα για το έργο σας;"
+    text="Πείτε μας τι εργασία έχετε και για ποιες ημερομηνίες, και θα σας ενημερώσουμε για διαθεσιμότητα και όρους."
+  />
+</Base>

@@ -1,0 +1,28 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+const {
+  title = 'Έχετε έργο στο μυαλό σας;',
+  text = 'Πείτε μας τι χρειάζεστε και θα επικοινωνήσουμε μαζί σας για να συζητήσουμε την εργασία και να σας δώσουμε προσφορά.',
+} = Astro.props;
+---
+
+<section class="cta-band">
+  <div class="container cta-inner">
+    <div>
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-primary btn-lg" href="/epikoinonia/#prosfora">Ζητήστε προσφορά <Icon name="arrow" size={20} /></a>
+      <a class="btn btn-ghost btn-lg" href={`tel:${site.phones[0].tel}`}>
+        <Icon name="phone" size={20} /> {site.phones[0].display}
+      </a>
+    </div>
+  </div>
+</section>

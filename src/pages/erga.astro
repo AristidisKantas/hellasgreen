@@ -1,0 +1,100 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getPhoto } from '../lib/photo';
+
+// Order = order on the page. Placeholder ids get a labelled box instead of a photo.
+const ids = [
+  'svc-pruning-2',
+  'ph-before-after-1',
+  'gallery-1',
+  'svc-maintenance',
+  'public-works',
+  'ph-before-after-2',
+  'gallery-3',
+  'svc-clearing',
+  'svc-chipping',
+  'ph-before-after-3',
+  'gallery-2',
+  'svc-cleanup',
+  'gallery-4',
+  'gallery-6',
+  'ph-public-aerial',
+  'gallery-7',
+  'svc-earthworks',
+  'gallery-5',
+];
+
+const items = await Promise.all(
+  ids.map(async (id) => {
+    const { def, img } = getPhoto(id);
+    const full = img ? await getImage({ src: img, width: 1600, format: 'webp', quality: 80 }) : null;
+    return { id, title: def.title, alt: def.alt, placeholder: !img, full: full?.src };
+  }),
+);
+---
+
+<Base
+  title="Έργα | Hellas Green – Φωτογραφίες από τις εργασίες μας"
+  description="Φωτογραφίες από έργα της Hellas Green: κλάδεμα υψηλών δέντρων, αποψιλώσεις, καθαρισμοί οικοπέδων, χωματουργικά και συντήρηση πρασίνου στην Πάτρα και την Αχαΐα."
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="crumbs"><a href="/">Αρχική</a><span>›</span>Έργα</p>
+      <span class="eyebrow">Έργα</span>
+      <h1>Τα έργα μας</h1>
+      <p class="lead">Φωτογραφίες από εργασίες μας σε δημόσιους και ιδιωτικούς χώρους. Η συλλογή ενημερώνεται συνεχώς.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="gallery">
+        {
+          items.map((it) =>
+            it.placeholder ? (
+              <div class="tile placeholder-tile">
+                <Photo id={it.id} ratio="4 / 3" />
+              </div>
+            ) : (
+              <button type="button" class="tile" data-full={it.full} data-title={it.title} aria-label={`Μεγέθυνση: ${it.title}`}>
+                <Photo id={it.id} ratio="4 / 3" sizes="(min-width: 1000px) 290px, (min-width: 700px) 33vw, 50vw" widths={[320, 480, 640]} />
+                <span class="zoom"><Icon name="zoom" size={20} /></span>
+              </button>
+            ),
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <dialog class="lightbox" aria-label="Μεγέθυνση φωτογραφίας">
+    <button class="close" type="button" aria-label="Κλείσιμο"><Icon name="close" size={22} /></button>
+    <img alt="" />
+    <p></p>
+  </dialog>
+
+  <CtaBand title="Θέλετε να δείτε τη δουλειά μας από κοντά;" text="Επικοινωνήστε μαζί μας και θα συζητήσουμε το δικό σας έργο." />
+</Base>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.lightbox');
+  const img = dlg?.querySelector('img');
+  const cap = dlg?.querySelector('p');
+  document.querySelectorAll<HTMLButtonElement>('.tile[data-full]').forEach((t) => {
+    t.addEventListener('click', () => {
+      if (!dlg || !img || !cap) return;
+      img.src = t.dataset.full!;
+      img.alt = t.dataset.title ?? '';
+      cap.textContent = t.dataset.title ?? '';
+      dlg.showModal();
+    });
+  });
+  dlg?.querySelector('.close')?.addEventListener('click', () => dlg.close());
+  dlg?.addEventListener('click', (e) => {
+    if (e.target === dlg) dlg.close();
+  });
+</script>
