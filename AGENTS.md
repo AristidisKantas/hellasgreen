@@ -59,6 +59,7 @@ Sitemap via `@astrojs/sitemap`. Node ≥ 22 (the scripts import `.ts` directly u
 | `npm run preview` | serve the build |
 | `npm run photos:import` | import photos from `photos-inbox/` (see §6) |
 | `npm run photos:list` | regenerate `PHOTOS.md` |
+| `npm run photos:reframe` | local-only crop tool at http://localhost:4500 (see §6); writes `src/data/focus.json` |
 
 Pinned deliberately to `astro ^5` (a newer major exists; not tested). `npm audit` reports vulnerabilities that are in
 Astro's build tooling, not in the served site; not addressed.
@@ -115,6 +116,11 @@ shooting brief, where it appears). Regenerate with `npm run photos:list`.
 Mechanism: `src/lib/photo.ts` first looks for a file named exactly `<id>.(jpg|jpeg|png|webp)` in `src/assets/photos/`; if
 present it **overrides** the registry entry (so the placeholder disappears and `kind` becomes final). The registry still supplies
 alt text/captions. To give an override a better alt text, edit its registry entry. Never commit originals from the DSLR (14 MB each).
+
+**Reframing (crop focus):** `src/data/focus.json` maps photo id → CSS `object-position` (e.g. `"stavros-portrait": "50% 40%"`).
+`<Photo>` uses it in preference to the page's `position` prop, so one value applies everywhere the photo shows. Edit it by hand or with
+`npm run photos:reframe` (`scripts/reframe.mjs`, a tiny Node server bound to 127.0.0.1; not part of the published site). Higher
+second percentage = subject appears higher in the frame. If a photo looks wrongly cropped, change focus.json, not the page markup.
 
 Provenance of the current files: 4 DSLR photos supplied by the owner (tractor mowing → hero, two portraits of Stavros,
 Volvo loader). The 23 `tmp-*.jpg` came from the old Webnode site (CDN `*.clvaw-cdnwnd.com`; ~47 photos were downloaded and

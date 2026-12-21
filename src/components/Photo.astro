@@ -7,6 +7,8 @@
 import { Image } from 'astro:assets';
 import { getPhoto } from '../lib/photo';
 import Icon from './Icon.astro';
+// Per-photo focus point set with `npm run photos:reframe`; wins over the page's `position` prop.
+import focus from '../data/focus.json';
 
 interface Props {
   id: string;
@@ -26,12 +28,13 @@ const {
   widths = [400, 640, 900, 1200],
   eager = false,
   class: cls = '',
-  position = 'center',
+  position: positionProp = 'center',
   caption = false,
   quality = 76,
 } = Astro.props;
 
 const { def, img } = getPhoto(id);
+const position = (focus as Record<string, string>)[id] ?? positionProp;
 ---
 
 {

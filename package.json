@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "photos:list": "node scripts/photos-list.mjs",
+    "photos:reframe": "node scripts/reframe.mjs",
     "photos:import": "node scripts/import-photos.mjs"
   },
   "dependencies": {
