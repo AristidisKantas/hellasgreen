@@ -13,10 +13,6 @@ const year = new Date().getFullYear();
   <div class="container footer-grid">
     <div class="footer-brand">
       <Image src={logo} alt="Hellas Green" height={52} width={Math.round(52 * (logo.width / logo.height))} loading="lazy" />
-      <p>
-        Έργα πρασίνου, κλάδεμα υψηλών δέντρων και χωματουργικά για δημόσιους φορείς, επιχειρήσεις και ιδιώτες —
-        από το {site.since}.
-      </p>
     </div>
 
     <div>
@@ -60,7 +56,7 @@ const year = new Date().getFullYear();
     </div>
   </div>
   <div class="container footer-bottom">
-    <span>© {year} {site.legalName} · Εγγεγραμμένη στο Γ.Ε.ΜΗ.</span>
+    <span>© {year} {site.legalName} · Αρ. Γ.Ε.ΜΗ. {site.gemi}</span>
     <a class="made-by" href="https://www.papafiogos.gr" target="_blank" rel="noopener">
       <img src="/papafiogos-logo-white.svg" alt="" width="18" height="25" loading="lazy" decoding="async" />
       <span>Made by <strong>papafiogos</strong></span>

@@ -5,6 +5,7 @@ export const site = {
   tagline: 'Έργα πρασίνου',
   since: 2002,
   founded: 2017,
+  gemi: '141242316000', // αριθμός Γ.Ε.ΜΗ. (owner, 2026-12-21)
   phones: [
     { display: '694 600 8986', tel: '+306946008986' },
     { display: '697 889 0881', tel: '+306978890881' },
