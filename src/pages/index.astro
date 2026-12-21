@@ -6,7 +6,6 @@ import CtaBand from '../components/CtaBand.astro';
 import { services } from '../data/services';
 import { site } from '../data/site';
 
-const phone = site.phones[0];
 ---
 
 <Base
@@ -25,7 +24,12 @@ const phone = site.phones[0];
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary btn-lg" href="/epikoinonia/#prosfora">Ζητήστε προσφορά <Icon name="arrow" size={20} /></a>
-          <a class="btn btn-outline btn-lg" href={`tel:${phone.tel}`}><Icon name="phone" size={20} /> {phone.display}</a>
+          <span style="flex-basis:100%;height:0" aria-hidden="true"></span>
+          {
+            site.phones.map((p) => (
+              <a class="btn btn-outline btn-lg" href={`tel:${p.tel}`}><Icon name="phone" size={20} /> {p.display}</a>
+            ))
+          }
         </div>
         <ul class="badges">
           <li><Icon name="check" size={18} /> Δημόσια &amp; ιδιωτικά έργα</li>

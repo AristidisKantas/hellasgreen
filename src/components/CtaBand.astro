@@ -20,9 +20,13 @@ const {
     </div>
     <div class="cta-actions">
       <a class="btn btn-primary btn-lg" href="/epikoinonia/#prosfora">Ζητήστε προσφορά <Icon name="arrow" size={20} /></a>
-      <a class="btn btn-ghost btn-lg" href={`tel:${site.phones[0].tel}`}>
-        <Icon name="phone" size={20} /> {site.phones[0].display}
-      </a>
+      {
+        site.phones.map((p) => (
+          <a class="btn btn-ghost btn-lg" href={`tel:${p.tel}`}>
+            <Icon name="phone" size={20} /> {p.display}
+          </a>
+        ))
+      }
     </div>
   </div>
 </section>
