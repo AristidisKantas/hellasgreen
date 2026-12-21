@@ -18,7 +18,7 @@ no local SEO and unlabeled images. The goal of the rebuild: **fast, modern, mobi
   photo `ph-vasilis`). Job titles on the site (owner, 2026-12-21): Σταύρος = "Υπεύθυνος έργων", Αλέξιος = "Υπεύθυνος έργων · Χειριστής μηχανημάτων έργου", Βασίλειος = "Υπεύθυνος έργων" (the word "Διαχειριστής" is no longer shown).
   The chipping service uses the owner's term "κλαδοτεμαχιστής" while the equipment page still says "κλαδοθρυμματιστής" (old-site wording) – unresolved. Homepage hero photo = `ph-alexios`. The company was founded in 2017 and is registered in the Γ.Ε.ΜΗ. (number 141242316000, shown in the footer via `site.gemi`).
 - **Contact data** (single source: `src/data/site.ts`): phones 694 600 8986 and 697 889 0881, email
-  stauroskoutsouk@gmail.com, hours Mon–Sun 08:00–21:00, address Ελικίστρα, 26500 Πάτρα.
+  info@hellas-green.gr (changed from stauroskoutsouk@gmail.com on 2026-12-21; the contact form still delivers to the Gmail address, see §7), hours Mon–Sun 08:00–21:00, address Ελικίστρα, 26500 Πάτρα.
 - **Services (7) – FIXED by the owner (2026-12-21); never add services/capabilities that are not in this list (e.g. transport of rubble, tree felling, building works were removed):** κλάδεμα υψηλών δέντρων · συντήρηση έργων πρασίνου · αποψιλώσεις χώρων · μίσθωση μηχανημάτων ·
   διαμόρφωση χώρων / χωματουργικά · καθαρισμοί οικοπέδων και κοινόχρηστων χώρων · θρυμματισμός κλαδιών.
 - **Equipment (from the old site):** φορτηγά, γερανοφόρο, καλαθοφόρα, JCB, τρακτέρ, αυτοκινούμενος κλαδοθρυμματιστής,

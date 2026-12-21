@@ -10,7 +10,7 @@ export const site = {
     { display: '694 600 8986', tel: '+306946008986' },
     { display: '697 889 0881', tel: '+306978890881' },
   ],
-  email: 'stauroskoutsouk@gmail.com',
+  email: 'info@hellas-green.gr', // company email (owner, 2026-12-21)
   // Web3Forms public access key (safe to publish; it only allows sending to the inbox it was created for)
   web3formsKey: 'c90c2604-8d75-496f-97ff-6cf635195081',
   address: {
