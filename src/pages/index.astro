@@ -34,8 +34,9 @@ const phone = site.phones[0];
       </div>
       <div class="hero-media">
         <Photo
-          id="hero-tractor"
+          id="ph-alexios"
           ratio="4 / 5"
+          position="50% 30%"
           eager
           widths={[480, 720, 960, 1200]}
           sizes="(min-width: 900px) 520px, 100vw"
@@ -55,14 +56,14 @@ const phone = site.phones[0];
         <span class="ico"><Icon name="calendar" /></span>
         <div><strong>Από το {site.since}</strong><span>Εμπειρία στα έργα πρασίνου και τα δέντρα</span></div>
       </div>
-      <div class="trust-item">
+      <a class="trust-item trust-item--link" href="#stolos">
         <span class="ico"><Icon name="truck" /></span>
         <div><strong>Δικός μας στόλος</strong><span>Καλαθοφόρα, γερανοφόρο, JCB, τρακτέρ, κλαδοθρυμματιστές</span></div>
-      </div>
-      <div class="trust-item">
+      </a>
+      <a class="trust-item trust-item--link" href="#dimosia-erga">
         <span class="ico"><Icon name="award" /></span>
         <div><strong>Δημόσια &amp; ιδιωτικά έργα</strong><span>Συνέπεια και τήρηση των χρονοδιαγραμμάτων</span></div>
-      </div>
+      </a>
     </div>
   </section>
 
@@ -94,7 +95,7 @@ const phone = site.phones[0];
   </section>
 
   <!-- PUBLIC WORKS -->
-  <section class="section">
+  <section class="section" id="dimosia-erga">
     <div class="container split">
       <div data-reveal>
         <span class="eyebrow">Δημόσια &amp; ιδιωτικά έργα</span>
@@ -119,7 +120,7 @@ const phone = site.phones[0];
   </section>
 
   <!-- EQUIPMENT -->
-  <section class="section section--green">
+  <section class="section section--green" id="stolos">
     <div class="container split split--reverse">
       <div data-reveal>
         <span class="eyebrow">Εξοπλισμός</span>

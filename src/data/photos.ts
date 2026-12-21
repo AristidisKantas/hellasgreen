@@ -37,8 +37,8 @@ export const photos: Record<string, PhotoDef> = {
   'ph-vasilis': {
     kind: 'final',
     file: 'ph-vasilis.jpg',
-    title: 'Βασίλης – υπεύθυνος έργων',
-    alt: 'Ο Βασίλης, υπεύθυνος έργων, ακουμπά σε μπλε τρακτέρ',
+    title: 'Βασίλειος Τερζής – υπεύθυνος έργων',
+    alt: 'Ο Βασίλειος Τερζής, υπεύθυνος έργων, ακουμπά σε μπλε τρακτέρ',
     where: 'Σχετικά με εμάς – ομάδα',
   },
   'stavros-cab': {

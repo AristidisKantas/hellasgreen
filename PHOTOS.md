@@ -63,7 +63,7 @@
 |---|---|---|---|
 | `hero-tractor` | `hero-tractor-mowing.jpg` | Τρακτέρ με καταστροφέα σε χλοοκοπή | Αρχική – hero |
 | `stavros-portrait` | `stavros-portrait.jpg` | Σταύρος Κουτσούκος – πορτρέτο | Σχετικά με εμάς |
-| `ph-vasilis` | `ph-vasilis.jpg` | Βασίλης – υπεύθυνος έργων | Σχετικά με εμάς – ομάδα |
+| `ph-vasilis` | `ph-vasilis.jpg` | Βασίλειος Τερζής – υπεύθυνος έργων | Σχετικά με εμάς – ομάδα |
 | `stavros-cab` | `stavros-in-cab.jpg` | Χειριστής στην καμπίνα μηχανήματος | Αρχική – εταιρεία, Σχετικά με εμάς |
 | `volvo-loader` | `volvo-loader-operator.jpg` | Φορτωτής Volvo σε εργασία | Αρχική – δημόσια έργα, Εξοπλισμός |
 | `svc-pruning` | `svc-pruning.jpg` | Κλάδεμα υψηλού δέντρου με καλαθοφόρο | Υπηρεσίες – κλάδεμα, Αρχική |

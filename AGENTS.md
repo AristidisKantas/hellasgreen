@@ -14,8 +14,8 @@ no local SEO and unlabeled images. The goal of the rebuild: **fast, modern, mobi
 - **Person giving instructions ("the owner" in this file):** the person building the site for the business (Greek speaker).
   Answer in Greek unless asked otherwise.
 - **Business people:** Σταύρος Κουτσούκος (manages the Ο.Ε.; in tree work since 2002, first as a sole proprietor) and
-  Αλέξιος Κουτσούκος (construction-machinery operator), and Βασίλης (υπεύθυνος έργων / project manager; surname not
-  given by the owner, shown by first name only on the About page, photo `ph-vasilis`). The company was founded in 2017 and is registered in the Γ.Ε.ΜΗ.
+  Αλέξιος Κουτσούκος (construction-machinery operator), and Βασίλειος Τερζής (υπεύθυνος έργων / project manager;
+  photo `ph-vasilis`). Αλέξιος is also a co-manager (Διαχειριστής) of the Ο.Ε. (owner, 2026-12-21). Homepage hero photo = `ph-alexios`. The company was founded in 2017 and is registered in the Γ.Ε.ΜΗ.
 - **Contact data** (single source: `src/data/site.ts`): phones 694 600 8986 and 697 889 0881, email
   stauroskoutsouk@gmail.com, hours Mon–Sun 08:00–21:00, address Ελικίστρα, 26500 Πάτρα.
 - **Services (7):** κλάδεμα υψηλών δέντρων · συντήρηση έργων πρασίνου · αποψιλώσεις χώρων · μίσθωση μηχανημάτων ·
