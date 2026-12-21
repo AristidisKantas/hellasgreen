@@ -4,6 +4,15 @@
   "hero-tractor-mowing": "50% 41%",
   "ph-alexios": "50% 38%",
   "ph-detail-cleanup": "7% 50%",
+  "ph-fleet-aerial": "50% 11%",
   "ph-vasilis": "50% 63%",
-  "stavros-portrait": "50% 53%"
+  "stavros-in-cab": "50% 31%",
+  "stavros-portrait": "50% 53%",
+  "svc-clearing": "53% 12%",
+  "svc-earthworks": "50% 66%",
+  "tmp-basket-and-dump-truck": "50% 68%",
+  "tmp-basket-truck-pruning": "50% 68%",
+  "tmp-church-pruning": "50% 21%",
+  "tmp-crane-truck": "50% 19%",
+  "tmp-eucalyptus-pruning-road": "50% 72%"
 }
