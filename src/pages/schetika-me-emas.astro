@@ -80,19 +80,24 @@ import { site } from '../data/site';
         <span class="eyebrow">Η ομάδα</span>
         <h2>Οι άνθρωποι πίσω από τη δουλειά</h2>
       </div>
-      <div class="grid grid-3" style="max-width:960px;margin-inline:auto">
+      <div style="max-width:960px;margin:0 auto 1.5rem" data-reveal>
+        <Photo id="ph-team" ratio="2 / 1" />
+      </div>
+      <div class="grid grid-3" style="max-width:960px;margin-inline:auto;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
         <div class="person" data-reveal>
-          <Photo id="ph-team" ratio="4 / 3" />
+          <Photo id="stavros-portrait" ratio="4 / 3" position="50% 20%" />
+          <h3>Σταύρος Κουτσούκος</h3>
+          <p>Διαχειριστής της Ο.Ε.</p>
+        </div>
+        <div class="person" data-reveal>
+          <Photo id="ph-vasilis" ratio="4 / 3" position="50% 45%" />
+          <h3>Βασίλης</h3>
+          <p>Υπεύθυνος έργων</p>
         </div>
         <div class="person" data-reveal>
           <Photo id="ph-alexios" ratio="4 / 3" position="50% 25%" />
           <h3>Αλέξιος Κουτσούκος</h3>
           <p>Χειριστής μηχανημάτων έργου</p>
-        </div>
-        <div class="person" data-reveal>
-          <Photo id="stavros-portrait" ratio="4 / 3" position="50% 20%" />
-          <h3>Σταύρος Κουτσούκος</h3>
-          <p>Διαχειριστής της Ο.Ε.</p>
         </div>
       </div>
     </div>

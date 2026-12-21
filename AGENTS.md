@@ -14,7 +14,8 @@ no local SEO and unlabeled images. The goal of the rebuild: **fast, modern, mobi
 - **Person giving instructions ("the owner" in this file):** the person building the site for the business (Greek speaker).
   Answer in Greek unless asked otherwise.
 - **Business people:** Σταύρος Κουτσούκος (manages the Ο.Ε.; in tree work since 2002, first as a sole proprietor) and
-  Αλέξιος Κουτσούκος (construction-machinery operator). The company was founded in 2017 and is registered in the Γ.Ε.ΜΗ.
+  Αλέξιος Κουτσούκος (construction-machinery operator), and Βασίλης (υπεύθυνος έργων / project manager; surname not
+  given by the owner, shown by first name only on the About page, photo `ph-vasilis`). The company was founded in 2017 and is registered in the Γ.Ε.ΜΗ.
 - **Contact data** (single source: `src/data/site.ts`): phones 694 600 8986 and 697 889 0881, email
   stauroskoutsouk@gmail.com, hours Mon–Sun 08:00–21:00, address Ελικίστρα, 26500 Πάτρα.
 - **Services (7):** κλάδεμα υψηλών δέντρων · συντήρηση έργων πρασίνου · αποψιλώσεις χώρων · μίσθωση μηχανημάτων ·
@@ -32,7 +33,7 @@ no local SEO and unlabeled images. The goal of the rebuild: **fast, modern, mobi
 | Hosting | **Netlify**, preview at https://dynamic-cucurucho-fcfbe6.netlify.app/ – auto-deploys on push to `main` |
 | Domain `hellas-green.gr` | **Not switched yet.** Still points to the old Webnode site. Registrar unknown (owner must say) |
 | Contact form | **Web3Forms** (works by email); owner must still do a real test send |
-| Photos | 4 final + 23 temporary (from old site) + 16 missing placeholders. See `PHOTOS.md` |
+| Photos | 25 final (DSLR) + 8 temporary (from old site) + 11 missing placeholders, as of 2026-12-21 (owner supplied `HGSite.zip`; some slots, e.g. `ph-contact`, will deliberately never be filled). See `PHOTOS.md` |
 | Copy | Written by the AI in Greek; **not yet proof-read by the owner/business** |
 | Business cards | Designed 2026-12-17 in `print/` (front white/logo, back green/contact + QR). Not printed yet; QR → www.hellas-green.gr, which is still the old Webnode site until DNS is switched |
 | Domain facts | Registrar **INSTRA M. ΕΠΕ** (grdomains@instra.com, +30 2311180200); created 2021-04-04, **expires 2027-04-03**; nameservers ns1/ns2.register.it; MX still `imap.mail.webnode.com` (check for @hellas-green.gr mailboxes before cancelling Webnode). Owner has no Webnode login yet |
