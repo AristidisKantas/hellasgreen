@@ -98,7 +98,10 @@ New: `/ypiresies/…`, `/erga/`.
 - Logo: `src/assets/photos/logo.png` (transparent, orange). Works on white and on dark green (footer).
 - Look: rounded cards, large photos, generous whitespace, soft shadows. Mobile-first; sticky mobile call bar; breakpoints at 760/900/960px.
 - Scroll-reveal via `[data-reveal]` + IntersectionObserver; content stays visible without JS and with reduced motion.
-- Placeholders (missing photos) are dashed green boxes that show the **title of the photo to be taken** (owner's explicit request).
+- Placeholders (missing photos) are **hidden on the site** since 2026-12-21 (owner's request: show nothing until the photos arrive).
+  `showPlaceholders` in `src/lib/photo.ts` (default `false`) brings back the dashed boxes that show the title of the photo to be taken.
+  Pages handle the empty slot themselves (`/erga/` skips the tile, service pages drop the 2-column layout, `/epikoinonia/` skips the block via `hasPhoto()`).
+  A slot appears automatically once a file named after its id is added.
 - Accessibility: skip link, visible focus (orange), alt text from the registry, `aria-current` on nav.
 
 ## 6. Photo system (important)

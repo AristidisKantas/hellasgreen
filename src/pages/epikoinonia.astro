@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
+import { hasPhoto } from '../lib/photo';
 import { serviceOptions } from '../data/services';
 ---
 
@@ -50,9 +51,13 @@ import { serviceOptions } from '../data/services';
         <a class="map-link" href={site.mapUrl} target="_blank" rel="noopener">
           <Icon name="pin" size={20} /> Άνοιγμα στους Χάρτες Google
         </a>
-        <div style="margin-top:1.5rem">
-          <Photo id="ph-contact" ratio="3 / 2" />
-        </div>
+        {
+          hasPhoto('ph-contact') && (
+            <div style="margin-top:1.5rem">
+              <Photo id="ph-contact" ratio="3 / 2" />
+            </div>
+          )
+        }
       </div>
 
       <div class="form-card" id="prosfora" data-reveal>

@@ -4,6 +4,7 @@ import Photo from '../../components/Photo.astro';
 import Icon from '../../components/Icon.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { services } from '../../data/services';
+import { hasPhoto } from '../../lib/photo';
 
 export function getStaticPaths() {
   return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
@@ -46,7 +47,7 @@ const others = services.filter((s) => s.slug !== service.slug);
   </section>
 
   <section class="section section--tint" style="padding-block: clamp(2.5rem,5vw,4rem)">
-    <div class="container grid grid-2">
+    <div class={`container ${hasPhoto(service.detailPhoto) ? 'grid grid-2' : ''}`}>
       <Photo id={service.detailPhoto} ratio="4 / 3" sizes="(min-width: 900px) 560px, 100vw" />
       <div style="align-self:center" data-reveal>
         <h2>Γιατί Hellas Green</h2>

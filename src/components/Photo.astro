@@ -7,6 +7,7 @@
 import { Image } from 'astro:assets';
 import { getPhoto } from '../lib/photo';
 import Icon from './Icon.astro';
+import { showPlaceholders } from '../lib/photo';
 // Per-photo focus point set with `npm run photos:reframe`; wins over the page's `position` prop.
 import focus from '../data/focus.json';
 
@@ -54,7 +55,7 @@ const position = (focus as Record<string, string>)[id] ?? positionProp;
       />
       {caption && <figcaption>{def.title}</figcaption>}
     </figure>
-  ) : (
+  ) : showPlaceholders ? (
     <div
       class={`photo photo--placeholder ${cls}`}
       style={`aspect-ratio:${ratio}`}
@@ -67,5 +68,5 @@ const position = (focus as Record<string, string>)[id] ?? positionProp;
       <strong class="ph-title">{def.title}</strong>
       <span class="ph-note">Θα προστεθεί σύντομα</span>
     </div>
-  )
+  ) : null
 }

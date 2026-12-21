@@ -8,6 +8,17 @@ const files = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true },
 );
 
+/**
+ * Photos that are not supplied yet are hidden on the site (owner's request, 2026-12-21).
+ * Set to true to bring back the labelled "photo to be taken" boxes while planning shots.
+ */
+export const showPlaceholders = false;
+
+/** True when the slot has a real photo (file override or registered file). */
+export function hasPhoto(id: string): boolean {
+  return !!getPhoto(id).img;
+}
+
 /** A file named exactly `<photo-id>.jpg|jpeg|png|webp` always wins over the registry entry. */
 function findOverride(id: string): ImageMetadata | undefined {
   for (const ext of EXTS) {

@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { getPhoto, extraGalleryIds } from '../lib/photo';
+import { getPhoto, extraGalleryIds, showPlaceholders } from '../lib/photo';
 
 // Order = order on the page. Placeholder ids get a labelled box instead of a photo.
 // Any extra file named gallery-8.jpg, gallery-9.jpg … is appended automatically.
@@ -36,7 +36,7 @@ const items = await Promise.all(
     const full = img ? await getImage({ src: img, width: 1600, format: 'webp', quality: 80 }) : null;
     return { id, title: def.title, alt: def.alt, placeholder: !img, full: full?.src };
   }),
-);
+).then((all) => all.filter((it) => !it.placeholder || showPlaceholders));
 ---
 
 <Base
