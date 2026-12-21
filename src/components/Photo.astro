@@ -17,6 +17,7 @@ interface Props {
   class?: string;
   position?: string;
   caption?: boolean;
+  quality?: number;
 }
 const {
   id,
@@ -27,6 +28,7 @@ const {
   class: cls = '',
   position = 'center',
   caption = false,
+  quality = 76,
 } = Astro.props;
 
 const { def, img } = getPhoto(id);
@@ -44,7 +46,7 @@ const { def, img } = getPhoto(id);
         fetchpriority={eager ? 'high' : 'auto'}
         decoding="async"
         format="webp"
-        quality={76}
+        quality={quality}
         style={`object-position:${position}`}
       />
       {caption && <figcaption>{def.title}</figcaption>}

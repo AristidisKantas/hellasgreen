@@ -81,7 +81,13 @@ import { site } from '../data/site';
         <h2>Οι άνθρωποι πίσω από τη δουλειά</h2>
       </div>
       <div style="max-width:960px;margin:0 auto 1.5rem" data-reveal>
-        <Photo id="ph-team" ratio="2 / 1" />
+        <Photo
+          id="ph-team"
+          ratio="2 / 1"
+          quality={90}
+          widths={[960, 1280, 1600, 1920, 2400]}
+          sizes="(min-width: 1000px) 960px, 100vw"
+        />
       </div>
       <div class="grid grid-3" style="max-width:960px;margin-inline:auto;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
         <div class="person" data-reveal>
