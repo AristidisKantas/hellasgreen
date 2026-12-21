@@ -55,14 +55,13 @@ html,body{font-family:Manrope,system-ui,sans-serif;-webkit-print-color-adjust:ex
 .front .blob1{position:absolute;right:-16mm;top:-20mm;width:56mm;height:56mm;border-radius:50%;background:var(--g100)}
 .front .blob2{position:absolute;right:6mm;bottom:-14mm;width:34mm;height:34mm;border-radius:50%;background:var(--g50)}
 .front .bar{position:absolute;left:0;right:0;bottom:0;height:12.5mm;background:var(--g900)}
-.front .bar::before{content:"";position:absolute;left:0;top:-1.3mm;width:34mm;height:1.3mm;background:var(--orange)}
+.front .bar::before{content:"";position:absolute;left:0;right:0;top:-1.3mm;height:1.3mm;background:var(--orange)}
 .front .logo{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:56mm;height:auto}
 .front .tag{position:absolute;left:0;right:0;bottom:6.6mm;text-align:center;color:#fff;font-weight:700;font-size:6pt;letter-spacing:.42em;text-indent:.42em;line-height:1}
 
 /* ───── BACK ───── */
 .back{background:linear-gradient(135deg,var(--g900),var(--g800));color:#e9f4ed}
 .back .blob{position:absolute;right:-18mm;top:-18mm;width:50mm;height:50mm;border-radius:50%;background:rgba(255,255,255,.05)}
-.back .accent{position:absolute;left:6mm;top:6mm;width:9mm;height:1.1mm;background:var(--orange);border-radius:1mm}
 .back .who{position:absolute;left:6mm;top:9.2mm}
 .back .who b{display:block;font-size:11pt;font-weight:800;color:#fff;letter-spacing:-.01em;line-height:1.15}
 .back .who span{display:block;margin-top:.9mm;font-size:6.6pt;font-weight:700;color:var(--orange);letter-spacing:.14em;text-transform:uppercase}
@@ -95,7 +94,6 @@ html,body{font-family:Manrope,system-ui,sans-serif;-webkit-print-color-adjust:ex
 
 <section class="card back">
   <div class="blob"></div>
-  <div class="accent"></div>
   ${name ? `<div class="who"><b>${name}</b><span>${title}</span></div>` : `<div class="co">Hellas Green<small>Έργα πρασίνου</small></div>`}
   <ul>
     <li>${icon('phone')}<span>${site.phones.map((p) => p.display).join(' &nbsp;·&nbsp; ')}</span></li>
