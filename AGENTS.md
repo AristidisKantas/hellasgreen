@@ -146,6 +146,12 @@ the best ones kept) – they are phone-quality and meant to be replaced. The own
 - Static HTML, hashed assets cached 1 year (`netlify.toml`), WebP + responsive srcset, lazy images (hero eager + `fetchpriority=high`),
   self-hosted font loaded with unicode-range subsets. Measured on the preview deploy: ~580 KB transferred for the homepage.
   No formal Lighthouse run recorded yet.
+- **Analytics + cookie consent (2026-12-21):** Google Analytics 4, measurement ID `G-RWD76GXQXZ` (owner-supplied; it is a GA4 `G-` ID,
+  so it uses `gtag/js`, NOT `gtm.js`). It is loaded **only after the visitor clicks "Αποδοχή"** in the cookie banner (`Base.astro`:
+  inline loader `hgLoadAnalytics` in `<head>`, banner + script before `</body>`, styles `.cookie-banner` in `global.css`). Choice is kept in
+  `localStorage` key `hg-cookies` (`granted`/`denied`); footer link "Ρυθμίσεις cookies" (`data-cookie-settings`) reopens the banner. "Απόρριψη" after a
+  prior accept reloads the page so GA stops. An earlier GTM container `GTM-5C8NGLZP` was offered by the owner but not installed (don't run both).
+  There is no privacy-policy page yet.
 - No fake claims: no invented testimonials, ratings, numbers, prices or certifications. Keep it that way; only state what the business confirmed.
 
 ## 9. Deployment and domain migration
