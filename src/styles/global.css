@@ -1068,6 +1068,29 @@ form[hidden],
   font-size: 0.88rem;
 }
 
+.footer-bottom .made-by {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.55;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+.footer-bottom .made-by:hover,
+.footer-bottom .made-by:focus-visible {
+  opacity: 1;
+}
+.footer-bottom .made-by img {
+  display: block;
+  height: 25px;
+  width: auto;
+  opacity: 0.8;
+}
+.footer-bottom .made-by strong {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
 /* ───────── Mobile call bar ───────── */
 .mobile-bar {
   display: none;
